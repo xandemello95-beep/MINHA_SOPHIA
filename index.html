@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Sophia 💙</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💙</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --soft-blue: #e3f2fd;
+            --ocean-blue: #1a5276;
+            --sky-blue: #87CEEB;
+            --white: #ffffff;
+            --dark-blue: #154360;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--soft-blue);
+            color: var(--ocean-blue);
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            position: relative;
+            /* CURSOR DE CORAÇÃO */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%2387CEEB" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>'), auto;
+        }
+
+        #bg-animation {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ANIMAÇÃO DE ESCRITA NO NOME */
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 10vw, 5rem);
+            color: var(--ocean-blue);
+            text-shadow: 2px 2px 10px rgba(135, 206, 235, 0.3);
+            overflow: hidden;
+            border-right: 3px solid var(--sky-blue);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3s steps(30, end), blink-caret .75s step-end infinite;
+            max-width: fit-content;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--sky-blue); } }
+
+        /* TICKET */
+        .ticket-container { display: flex; justify-content: center; margin-top: 40px; }
+        .ticket {
+            background: white; border: 2px dashed var(--sky-blue);
+            padding: 25px; border-radius: 15px; width: 320px;
+            position: relative; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .ticket::before, .ticket::after {
+            content: ''; position: absolute; width: 25px; height: 25px;
+            background: var(--soft-blue); border-radius: 50%; top: 50%; transform: translateY(-50%);
+        }
+        .ticket::before { left: -14px; }
+        .ticket::after { right: -14px; }
+
+        /* MURAL DE POST-ITS */
+        .mural-postits { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; padding: 40px 20px; }
+        .postit {
+            width: 180px; height: 180px; padding: 20px; background: #fff;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.05); font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+            text-align: center; transition: 0.3s;
+        }
+        .postit:nth-child(odd) { transform: rotate(-2deg); background: #f0f9ff; }
+        .postit:nth-child(even) { transform: rotate(3deg); background: #ffffff; border: 1px solid var(--soft-blue); }
+        .postit:hover { transform: scale(1.1) rotate(0deg); z-index: 5; }
+
+        /* POTINHO DE GRATIDÃO */
+        .jar-container { text-align: center; margin: 50px auto; cursor: pointer; }
+        .jar { font-size: 80px; transition: transform 0.3s; display: inline-block; }
+        .jar:hover { transform: scale(1.1) rotate(5deg); }
+        .jar-msg { min-height: 40px; font-style: italic; margin-top: 15px; color: var(--ocean-blue); font-size: 0.9rem; transition: 0.3s; }
+
+        /* BOTÃO BEIJO VIRTUAL */
+        #btn-kiss {
+            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+            background: var(--white); border: 2px solid var(--sky-blue);
+            border-radius: 50%; font-size: 30px; cursor: pointer; z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s;
+        }
+        #btn-kiss:hover { transform: scale(1.1); background: var(--soft-blue); }
+
+        /* SEÇÕES PADRÃO */
+        .timer-section { padding: 80px 20px; text-align: center; }
+        .timer-container { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .time-block {
+            background: var(--white); padding: 20px; border-radius: 20px;
+            min-width: 100px; box-shadow: 0 10px 30px rgba(135, 206, 235, 0.2);
+            border-bottom: 4px solid var(--sky-blue);
+        }
+        .time-block span { display: block; font-size: 2rem; font-weight: 600; }
+        
+        .tiktok-container, .spotify-container {
+            max-width: 600px; margin: 40px auto; padding: 25px;
+            background: var(--white); border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.05); text-align: center;
+        }
+
+        .gallery { padding: 50px 5%; display: flex; justify-content: center; gap: 25px; flex-wrap: wrap; }
+        .polaroid { background: var(--white); padding: 12px 12px 35px 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); max-width: 250px; transition: 0.4s; }
+        .polaroid img { width: 100%; height: 250px; object-fit: cover; }
+        .polaroid:nth-child(even) { transform: rotate(3deg); }
+        .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+
+        .heart-letter { max-width: 700px; margin: 80px auto; padding: 60px 40px; background: var(--white); border-radius: 15px; text-align: center; line-height: 1.8; position: relative; }
+        
+        footer { padding: 40px; text-align: center; color: var(--sky-blue); font-size: 0.8rem; }
+
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-150px) scale(1.8); opacity: 0; } }
+        @keyframes snowfall { 0% { transform: translateY(-10vh); } 100% { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+    <div id="bg-animation"></div>
+
+    <button id="btn-kiss" title="Enviar um beijo" onclick="sendKiss()">💋</button>
+
+    <section class="hero">
+        <p>Para a minha pessoa favorita</p>
+        <h1>Sophia</h1>
+        
+        <div class="ticket-container reveal">
+            <div class="ticket">
+                <div style="font-size: 0.6rem; letter-spacing: 2px; color: var(--sky-blue);">BILHETE DE ENTRADA</div>
+                <div style="font-family: 'Dancing Script'; font-size: 1.8rem; margin: 10px 0;">Nossa História</div>
+                <div style="border-top: 1px solid #eee; border-bottom: 1px solid #eee; padding: 5px 0; font-weight: 600;">
+                    20 DE FEVEREIRO
+                </div>
+                <div style="font-size: 0.75rem; margin-top: 10px; opacity: 0.7;">Válido para a vida inteira 💙</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <h2 style="text-align: center; font-weight: 400; font-size: 1.2rem; margin-top: 40px;">Lembretes para você:</h2>
+        <div class="mural-postits">
+            <div class="postit">Lembrei de você e sorri.</div>
+            <div class="postit">Você é a minha melhor companhia.</div>
+            <div class="postit">Obrigado por ser quem você é.</div>
+            <div class="postit">Te amo mais a cada conversa.</div>
+        </div>
+    </section>
+
+    <section class="timer-section reveal">
+        <h2>O mundo é melhor há:</h2>
+        <div class="timer-container" style="margin-top: 30px;">
+            <div class="time-block"><span id="days">00</span><div class="label">Dias</div></div>
+            <div class="time-block"><span id="hours">00</span><div class="label">Horas</div></div>
+            <div class="time-block"><span id="minutes">00</span><div class="label">Minutos</div></div>
+            <div class="time-block"><span id="seconds">00</span><div class="label">Segundos</div></div>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="jar-container" onclick="openJar()">
+            <p style="font-size: 0.8rem; margin-bottom: 10px;">Toque no potinho para um carinho:</p>
+            <div class="jar">🫙</div>
+            <div id="jar-text" class="jar-msg"></div>
+        </div>
+    </section>
+
+    <section class="reveal" style="text-align: center; padding: 20px;">
+        <div style="background: white; display: inline-block; padding: 20px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.03);">
+            <span style="color: var(--sky-blue);">♫</span> 
+            <i style="font-size: 0.9rem;">"You're like a dream come true..."</i> 
+            <span style="color: var(--sky-blue);">♫</span>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="tiktok-container">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@raquel_creator/video/7499283729991372038" data-video-id="7499283729991372038"> 
+                <section><a target="_blank" href="https://www.tiktok.com/@raquel_creator">@raquel_creator</a> Blue 💙</section> 
+            </blockquote> 
+            <script async src="https://www.tiktok.com/embed.js"></script>
+        </div>
+    </section>
+
+    <section class="gallery reveal">
+        <div class="polaroid"><img src="foto1.jpeg" alt="Nós"></div>
+        <div class="polaroid"><img src="foto3.jpeg" alt="Momentos"></div>
+        <div class="polaroid"><img src="foto2.jpeg" alt="Aventuras"></div>
+    </section>
+
+    <section class="spotify-container reveal">
+        <h3 style="margin-bottom: 15px; font-weight: 400; font-size: 1rem;">Nossa Playlist 💙</h3>
+        <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/5x18yrgYnPdru79jr80cjF?utm_source=generator" width="100%" height="555" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </section>
+
+    <section class="heart-letter reveal">
+<p>
+            Minha Sophia, cada momento com você é um capítulo inesquecível da nossa história.<br><br>
+            Desde que começamos a falar, sinto que encontrei alguém especial, alguém que entende e compartilha meus sonhos e risadas.<br><br>
+            Que possamos continuar escrevendo essa linda jornada juntos, cheia de amor, aventuras e muitas conversas.<br><br>
+            Eu poderia escrever mil linhas de código, mas nenhuma seria tão perfeita quanto a lógica que nos uniu. Obrigado por seres minha melhor descoberta.<br><br>
+            <strong style="font-size: 1.5rem; color: var(--ocean-blue);">EU TE AMO! 💙</strong>
+        </p>    </section>
+
+    <footer>De Parintins para o seu coração. Com amor, Xande.</footer>
+
+    <script>
+        // CHUVA DE CORAÇÕES FUNDO
+        function createSnow() {
+            const container = document.getElementById('bg-animation');
+            const heart = document.createElement('div');
+            heart.innerHTML = '💙';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animation = `snowfall ${Math.random() * 3 + 7}s linear forwards`;
+            heart.style.opacity = Math.random() * 0.3;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createSnow, 500);
+
+        // BEIJO VIRTUAL
+        function sendKiss() {
+            for(let i=0; i<15; i++) {
+                setTimeout(() => {
+                    const kiss = document.createElement('div');
+                    kiss.innerHTML = '💙';
+                    kiss.style.position = 'fixed';
+                    kiss.style.bottom = '100px';
+                    kiss.style.right = (Math.random() * 100) + 'px';
+                    kiss.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    kiss.style.animation = 'floatUp 1.5s ease-out forwards';
+                    kiss.style.zIndex = '1001';
+                    document.body.appendChild(kiss);
+                    setTimeout(() => kiss.remove(), 1500);
+                }, i * 100);
+            }
+        }
+
+        // POTINHO
+        const frasesJar = [
+            "Você é meu raio de sol 💙",
+            "Amo o seu jeito de falar.",
+            "Você me faz muito feliz!",
+            "Obrigado por ser quem você é.",
+            "Seu sorriso é minha tela favorita.",
+            "Cada segundo com você vale a pena."
+        ];
+
+        function openJar() {
+            const textElement = document.getElementById('jar-text');
+            const randomFrase = frasesJar[Math.floor(Math.random() * frasesJar.length)];
+            textElement.style.opacity = 0;
+            setTimeout(() => {
+                textElement.innerText = randomFrase;
+                textElement.style.opacity = 1;
+                sendKiss(); 
+            }, 200);
+        }
+
+        // CONTADOR (Baseado em 29/03/2008)
+        function updateTimer() {
+            const birthDate = new Date(2008, 2, 29); 
+            const now = new Date();
+            const diff = now - birthDate;
+            document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById('hours').innerText = Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = Math.floor((diff / 1000 / 60) % 60).toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60).toString().padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // REVEAL AO ROLAR
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
